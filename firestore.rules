@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email']) &&
+             data.uid is string &&
+             data.email is string &&
+             (!('playerName' in data) || data.playerName is string) &&
+             (!('inGameName' in data) || data.inGameName is string) &&
+             (!('role' in data) || data.role in ['LEADER', 'PLAYER']) &&
+             (!('teamId' in data) || data.teamId is string);
+    }
+
+    function isValidTeam(data) {
+      return data.keys().hasAll(['id', 'name', 'code', 'leaderUid']) &&
+             data.id is string &&
+             data.name is string && data.name.size() > 0 && data.name.size() < 50 &&
+             data.code is string && data.code.size() == 8 &&
+             data.leaderUid == request.auth.uid;
+    }
+
+    // Users Collection
+    match /users/{uid} {
+      allow read: if isAuthenticated();
+      allow create: if isOwner(uid) && isValidUser(request.resource.data);
+      allow update: if isOwner(uid) && isValidUser(request.resource.data);
+    }
+
+    // Teams Collection
+    match /teams/{teamId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidTeam(request.resource.data);
+      allow update: if isAuthenticated() && (resource.data.leaderUid == request.auth.uid) && isValidTeam(request.resource.data);
+    }
+  }
+}

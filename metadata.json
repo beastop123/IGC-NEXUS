@@ -1,0 +1,5 @@
+{
+  "name": "IGC Nexus",
+  "description": "A professional gaming analytics platform for squad-based shooters, featuring Gemini Vision for match data extraction and advanced player performance metrics.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-background: #09090b;
+  --color-surface: #121214;
+  --color-surface-hover: #1c1c20;
+  --color-accent: #334155;
+  --color-foreground: #fafafa;
+  --color-muted: #a1a1aa;
+
+  --color-chart-1: #9D74B4;
+  --color-chart-2: #65AFB0;
+  --color-chart-3: #F19B7C;
+  --color-chart-4: #E9C68E;
+  --color-chart-5: #534571;
+  --color-chart-6: #8c8c8c;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  .nexus-card {
+    @apply bg-surface border border-white/5 rounded-2xl p-6 shadow-xl;
+  }
+
+  .nexus-button {
+    @apply bg-white/10 text-white px-5 py-2.5 font-sans font-medium text-sm rounded-full hover:bg-white/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2;
+  }
+
+  .nexus-button-primary {
+    @apply bg-white text-black px-5 py-2.5 font-sans font-medium text-sm rounded-full hover:bg-white/90 transition-all disabled:opacity-50 flex items-center justify-center gap-2;
+  }
+
+  .nexus-input {
+    @apply bg-background border border-white/10 px-4 py-3 rounded-xl font-sans text-sm focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all w-full placeholder:text-white/30;
+  }
+
+  .nexus-table {
+    @apply w-full border-collapse;
+  }
+
+  .nexus-table th {
+    @apply text-left p-4 border-b border-white/10 font-sans text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+
+  .nexus-table td {
+    @apply p-4 border-b border-white/5 text-sm;
+  }
+}

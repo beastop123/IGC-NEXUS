@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user profile linked to Firebase Auth",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "teamId": { "type": "string", "description": "ID of the team the user belongs to" },
+        "playerName": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "role": { "type": "string", "enum": ["LEADER", "PLAYER"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "A competitive gaming team",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "code": { "type": "string", "description": "8-digit hex code for joining" },
+        "leaderUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "code", "leaderUid"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/teams/{teamId}": {
+      "schema": "Team",
+      "description": "Team data"
+    }
+  }
+}
